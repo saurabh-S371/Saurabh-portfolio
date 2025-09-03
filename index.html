@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saurabh Yadav - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0a192f;
+            color: #ccd6f6;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-text {
+            color: #64ffda;
+            text-shadow: 0 0 5px #64ffda, 0 0 10px #64ffda, 0 0 20px #64ffda;
+        }
+        .skill-card:hover .skill-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #64ffda, #0a192f, #8892b0);
+            z-index: -1;
+            transition: opacity 0.5s linear;
+            opacity: 0;
+            border-radius: 0.5rem;
+        }
+        .project-card:hover::before {
+            opacity: 0.2;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #64ffda;
+            border: 3px solid #0a192f;
+        }
+        .animated-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .animated-underline::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #64ffda;
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+        .animated-underline:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Custom Cursor -->
+    <div id="cursor" class="fixed hidden md:block w-4 h-4 bg-transparent border-2 border-[#64ffda] rounded-full pointer-events-none transform -translate-x-1/2 -translate-y-1/2 transition-transform duration-100 ease-out z-50"></div>
+
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 glass-effect">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold neon-text">SY.</div>
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="#about" class="animated-underline hover:text-[#64ffda] transition-colors duration-300">About</a></li>
+                <li><a href="#experience" class="animated-underline hover:text-[#64ffda] transition-colors duration-300">Experience</a></li>
+                <li><a href="#projects" class="animated-underline hover:text-[#64ffda] transition-colors duration-300">Projects</a></li>
+                <li><a href="#skills" class="animated-underline hover:text-[#64ffda] transition-colors duration-300">Skills</a></li>
+                <li><a href="#contact" class="animated-underline hover:text-[#64ffda] transition-colors duration-300">Contact</a></li>
+            </ul>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-[#64ffda] focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+         <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <ul class="flex flex-col items-center py-4 space-y-4">
+                <li><a href="#about" class="block hover:text-[#64ffda] transition-colors duration-300">About</a></li>
+                <li><a href="#experience" class="block hover:text-[#64ffda] transition-colors duration-300">Experience</a></li>
+                <li><a href="#projects" class="block hover:text-[#64ffda] transition-colors duration-300">Projects</a></li>
+                <li><a href="#skills" class="block hover:text-[#64ffda] transition-colors duration-300">Skills</a></li>
+                <li><a href="#contact" class="block hover:text-[#64ffda] transition-colors duration-300">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6">
+
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center justify-center text-center">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="order-2 md:order-1 text-left">
+                    <p class="text-lg text-[#64ffda] mb-2 animate-fade-in-up" style="--delay: 100ms">Hi, my name is</p>
+                    <h1 class="text-4xl md:text-7xl font-bold text-gray-100 mb-4 animate-fade-in-up" style="--delay: 200ms">Saurabh Yadav.</h1>
+                    <h2 class="text-3xl md:text-5xl font-bold text-gray-400 mb-6 animate-fade-in-up" style="--delay: 300ms">Software Engineer & Data Enthusiast.</h2>
+                    <p class="max-w-xl text-gray-400 mb-8 animate-fade-in-up" style="--delay: 400ms">A proactive and detail-oriented person with a solid foundation in computer science and a passion for technical problem-solving. I build robust applications and find insights in data.</p>
+                    <a href="#contact" class="inline-block bg-[#64ffda] text-[#0a192f] font-bold py-3 px-6 rounded-md hover:bg-opacity-80 transition-all duration-300 transform hover:scale-105 animate-fade-in-up" style="--delay: 500ms">Get In Touch</a>
+                </div>
+                <div class="order-1 md:order-2">
+                     <div class="relative w-64 h-64 md:w-80 md:h-80 group animate-fade-in" style="--delay: 600ms">
+                        <div class="absolute inset-0 bg-[#64ffda] rounded-full transform group-hover:scale-105 transition-transform duration-300"></div>
+                        <img src="1.jpg" alt="Saurabh Yadav" class="relative w-full h-full object-cover rounded-full border-4 border-[#0a192f] transform group-hover:rotate-3 transition-transform duration-300" onerror="this.onerror=null;this.src='https://placehold.co/320x320/0a192f/ccd6f6?text=SY';">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20">
+            <h2 class="section-title text-3xl font-bold text-center mb-12 neon-text">About Me</h2>
+            <div class="max-w-3xl mx-auto glass-effect p-8 rounded-lg">
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    I am a dedicated professional with a strong background in computer science, deeply passionate about solving complex technical challenges. My expertise lies in SQL, technical design, and data analytics.
+                    <br><br>
+                    I have hands-on experience in Python programming and leveraging various data visualization tools to transform raw data into meaningful insights. I thrive in collaborative environments and am always eager to learn and apply new technologies to drive innovation and efficiency.
+                </p>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-20">
+            <h2 class="section-title text-3xl font-bold text-center mb-16 neon-text">Professional Experience</h2>
+            <div class="max-w-3xl mx-auto relative pl-10 border-l-2 border-gray-700">
+                <div class="timeline-item mb-12">
+                    <h3 class="text-2xl font-semibold text-gray-100">Software Engineer</h3>
+                    <p class="text-md text-[#64ffda] mb-2">Sofcon Pvt. Ltd. | Noida, India</p>
+                    <ul class="list-disc list-inside text-gray-400 space-y-2">
+                        <li>Developed and optimized software solutions, enhancing system performance and scalability.</li>
+                        <li>Collaborated with cross-functional teams to design, develop, and deploy robust applications.</li>
+                        <li>Implemented best coding practices, debugging techniques, and performance improvements.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20">
+            <h2 class="section-title text-3xl font-bold text-center mb-12 neon-text">Projects</h2>
+            <div class="grid md:grid-cols-1 gap-8 max-w-2xl mx-auto">
+                <div class="project-card relative glass-effect p-8 rounded-lg overflow-hidden transition-all duration-300 transform hover:-translate-y-2">
+                    <h3 class="text-2xl font-bold text-[#64ffda] mb-4">Speed Board Detection System</h3>
+                    <p class="text-gray-400">
+                        Developed a real-time system for detecting and recognizing speed limit boards using computer vision and deep learning techniques. Applied expertise in image processing, neural network integration, and machine learning to create an accurate and efficient solution.
+                    </p>
+                    <div class="absolute top-4 right-4 text-2xl text-gray-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-code"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20">
+            <h2 class="section-title text-3xl font-bold text-center mb-12 neon-text">Skills</h2>
+            <div class="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center">
+                <div class="skill-card glass-effect p-6 rounded-lg transition-transform transform hover:scale-110">
+                    <span class="skill-icon text-4xl text-[#64ffda] transition-transform duration-300">🐍</span>
+                    <p class="mt-2 font-semibold">Python</p>
+                </div>
+                <div class="skill-card glass-effect p-6 rounded-lg transition-transform transform hover:scale-110">
+                    <span class="skill-icon text-4xl text-[#64ffda] transition-transform duration-300">📊</span>
+                    <p class="mt-2 font-semibold">NumPy</p>
+                </div>
+                <div class="skill-card glass-effect p-6 rounded-lg transition-transform transform hover:scale-110">
+                    <span class="skill-icon text-4xl text-[#64ffda] transition-transform duration-300">🐼</span>
+                    <p class="mt-2 font-semibold">Pandas</p>
+                </div>
+                 <div class="skill-card glass-effect p-6 rounded-lg transition-transform transform hover:scale-110">
+                    <span class="skill-icon text-4xl text-[#64ffda] transition-transform duration-300">🌊</span>
+                    <p class="mt-2 font-semibold">Seaborn</p>
+                </div>
+                <div class="skill-card glass-effect p-6 rounded-lg transition-transform transform hover:scale-110">
+                    <span class="skill-icon text-4xl text-[#64ffda] transition-transform duration-300">📈</span>
+                    <p class="mt-2 font-semibold">Matplotlib</p>
+                </div>
+                <div class="skill-card glass-effect p-6 rounded-lg transition-transform transform hover:scale-110">
+                    <span class="skill-icon text-4xl text-[#64ffda] transition-transform duration-300">🖼️</span>
+                    <p class="mt-2 font-semibold">Tableau</p>
+                </div>
+                <div class="skill-card glass-effect p-6 rounded-lg transition-transform transform hover:scale-110">
+                    <span class="skill-icon text-4xl text-[#64ffda] transition-transform duration-300">💡</span>
+                    <p class="mt-2 font-semibold">PowerBI</p>
+                </div>
+                <div class="skill-card glass-effect p-6 rounded-lg transition-transform transform hover:scale-110">
+                    <span class="skill-icon text-4xl text-[#64ffda] transition-transform duration-300">💾</span>
+                    <p class="mt-2 font-semibold">MySQL</p>
+                </div>
+                <div class="skill-card glass-effect p-6 rounded-lg transition-transform transform hover:scale-110">
+                    <span class="skill-icon text-4xl text-[#64ffda] transition-transform duration-300">📋</span>
+                    <p class="mt-2 font-semibold">Advance Excel</p>
+                </div>
+                <div class="skill-card glass-effect p-6 rounded-lg transition-transform transform hover:scale-110">
+                    <span class="skill-icon text-4xl text-[#64ffda] transition-transform duration-300">🎨</span>
+                    <p class="mt-2 font-semibold">Data Visualization</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Education Section -->
+        <section id="education" class="py-20">
+            <h2 class="section-title text-3xl font-bold text-center mb-12 neon-text">Education</h2>
+            <div class="max-w-3xl mx-auto glass-effect p-8 rounded-lg text-center">
+                <h3 class="text-2xl font-semibold text-gray-100">Bachelor's of Technology</h3>
+                <p class="text-md text-[#64ffda] mt-1">Institute of Technology and Management, Gwalior</p>
+                <p class="text-sm text-gray-400 mt-1">Dec 2020 - Jun 2024</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 text-center">
+            <h2 class="section-title text-3xl font-bold mb-4 neon-text">Get In Touch</h2>
+            <p class="max-w-xl mx-auto text-gray-400 mb-8">
+                I'm currently open to new opportunities. Whether you have a question or just want to say hi, my inbox is always open. I'll get back to you!
+            </p>
+            <div class="space-y-4 md:space-y-0 md:space-x-4">
+                 <a href="mailto:saurbhsingh4443@gmail.com" class="inline-block bg-transparent border-2 border-[#64ffda] text-[#64ffda] font-bold py-3 px-6 rounded-md hover:bg-[#64ffda] hover:text-[#0a192f] transition-all duration-300 transform hover:scale-105">Email Me</a>
+                 <a href="tel:+919149186596" class="inline-block bg-transparent border-2 border-[#64ffda] text-[#64ffda] font-bold py-3 px-6 rounded-md hover:bg-[#64ffda] hover:text-[#0a192f] transition-all duration-300 transform hover:scale-105">Call Me</a>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="text-center py-6 text-gray-500">
+        <p>Designed & Built by Saurabh Yadav</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Menu toggle
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Close mobile menu on link click
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Header scroll effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('py-2');
+                    header.classList.remove('py-4');
+                } else {
+                    header.classList.add('py-4');
+                    header.classList.remove('py-2');
+                }
+            });
+
+            // Custom cursor
+            const cursor = document.getElementById('cursor');
+            document.addEventListener('mousemove', e => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+
+            document.addEventListener('mousedown', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(0.8)';
+            });
+
+            document.addEventListener('mouseup', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+
+            // On-scroll animations
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                gsap.from(section.querySelector('.section-title'), {
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 80%',
+                    },
+                    opacity: 0,
+                    y: 50,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                });
+            });
+
+            gsap.from("#about .glass-effect", {
+                scrollTrigger: "#about",
+                opacity: 0,
+                scale: 0.9,
+                duration: 1
+            });
+            
+            gsap.from(".timeline-item", {
+                 scrollTrigger: ".timeline-item",
+                 opacity: 0,
+                 x: -50,
+                 stagger: 0.3,
+                 duration: 0.8
+            });
+
+             gsap.from(".project-card", {
+                 scrollTrigger: ".project-card",
+                 opacity: 0,
+                 y: 50,
+                 stagger: 0.3,
+                 duration: 0.8
+            });
+
+             gsap.from(".skill-card", {
+                 scrollTrigger: "#skills",
+                 opacity: 0,
+                 y: 50,
+                 stagger: 0.1,
+                 duration: 0.5
+            });
+            
+            gsap.from("#education .glass-effect", {
+                 scrollTrigger: "#education",
+                 opacity: 0,
+                 scale: 0.9,
+                 duration: 1
+            });
+            
+            gsap.from("#contact p, #contact a", {
+                 scrollTrigger: "#contact",
+                 opacity: 0,
+                 y: 30,
+                 stagger: 0.2,
+                 duration: 0.8
+            });
+
+            // Hero animations
+            const heroTl = gsap.timeline({defaults: {ease: "power3.out"}});
+            heroTl.from('.animate-fade-in-up', { opacity: 0, y: 30, stagger: 0.1, duration: 0.8 })
+                  .from('.animate-fade-in', { opacity: 0, duration: 1}, "-=0.5");
+
+        });
+    </script>
+</body>
+</html>
